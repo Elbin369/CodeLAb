@@ -1,4 +1,4 @@
-# Universal Encoder / Decoder
+# CodeLab
 
 ## Overview
 This is a browser‑based **encoding and decoding tool** that works entirely on the client side (no server needed).  It provides a clean, dark‑mode, glass‑morphic UI where users can type **plain text** and instantly see the result in any of the supported encodings, or paste an encoded string to decode it back to text.
@@ -104,20 +104,3 @@ Below is a simple, human‑friendly description of each method and what the tool
 - **Encode**: Same approach as SHA‑256 but using the `MD5` algorithm (not natively available in browsers, so the tool currently throws *"MD5 not implemented"* – you can extend it with a library if needed.
 - **Decode**: Not possible for the same reason as SHA‑256.
 
----
-
-## Running the App
-1. Open `index.html` in any modern browser (Chrome, Firefox, Edge, Safari).
-2. No server is required – the page runs completely locally.
-3. To serve it via a static web server (e.g., `npx http-server .`), start the server in the project folder and navigate to `http://localhost:8080`.
-
----
-
-## Extending the Tool
-- Add new encodings by expanding the `converter` object in `script.js`.
-- Update the `<select>` element in `index.html` with a new `<option>` and adjust validation patterns in `script.js`.
-- For cryptographic algorithms not built‑in, import a lightweight library (e.g., CryptoJS) and expose it through the `converter` API.
-
----
-
-**Enjoy converting!**
