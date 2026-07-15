@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Toolkit - Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="details.css">
+</head>
+<body>
+    <header class="details-header">
+        <a href="index.html" class="back-link">&larr; Back to Toolkit</a>
+    </header>
+    
+    <main class="details-main">
+        <div class="meta-section">
+            <span id="tool-category" class="category-tag">CATEGORY</span>
+        </div>
+        
+        <h1 id="tool-title" class="main-title">Tool Title</h1>
+        
+        <section class="detail-section">
+            <h2>What is this tool?</h2>
+            <p id="tool-description">Description goes here...</p>
+        </section>
+        
+        <section class="detail-section">
+            <h2>How it works?</h2>
+            <p id="tool-how-it-works">Explanation goes here...</p>
+        </section>
+        
+        <section class="detail-section">
+            <h2>Common Uses</h2>
+            <ul id="tool-uses" class="uses-list">
+                <!-- Uses populated dynamically -->
+            </ul>
+        </section>
+        
+        <section class="detail-section">
+            <h2>How to do manually?</h2>
+            <div id="tool-manual-method" class="manual-box">
+                <!-- Manual calculation steps -->
+            </div>
+        </section>
+        
+    </main>
+
+    <script src="details-data.js"></script>
+    <script src="details.js"></script>
+</body>
+</html>

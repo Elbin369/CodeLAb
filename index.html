@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeLab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>CodeLab</h1>
+    </header>
+    <main class="container">
+        <div class="top-row">
+            <section class="panel" id="input-panel">
+                <h2>Input</h2>
+                <textarea id="input-area" placeholder="Enter text or encoded value..." rows="8"></textarea>
+            </section>
+            <section class="controls panel">
+                <div class="control-group">
+                    <label for="direction-select">Direction</label>
+                    <select id="direction-select">
+                        <option value="encode">Text → Encoding</option>
+                        <option value="decode">Encoding → Text</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="base-select">Toolkit</label>
+                    <select id="base-select">
+                        <option value="binary">Binary</option>
+                        <option value="octal">Octal</option>
+                        <option value="decimal">Decimal</option>
+                        <option value="hex">Hexadecimal</option>
+                        <option value="base32">Base32</option>
+                        <option value="base58">Base58</option>
+                        <option value="base64">Base64</option>
+                        <option value="base64url">Base64URL</option>
+                        <option value="base85">Base85</option>
+                        <option value="url">URL encoding</option>
+                        <option value="html">HTML entity encoding</option>
+                        <option value="rot13">ROT13</option>
+                        <option value="xor">XOR</option>
+                        <option value="sha256">SHA-256</option>
+                        <option value="md5">MD5</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button id="swap-btn" type="button">Swap ↔</button>
+                    <button id="copy-btn" type="button">Copy Result</button>
+                    <button id="clear-btn" type="button">Clear</button>
+                </div>
+                <p id="validation-msg" class="validation"></p>
+            </section>
+            <section class="panel" id="output-panel">
+                <h2>Result</h2>
+                <textarea id="output-area" placeholder="Result will appear here..." rows="8" readonly></textarea>
+            </section>
+        </div>
+        
+        <section class="panel" id="details-panel">
+            <div class="panel-header">
+                <h2>Toolkit Details</h2>
+                <div class="filter-controls">
+                    <input type="text" id="search-input" placeholder="Search tools..." />
+                    <div class="filter-tags">
+                        <button class="filter-tag active" data-filter="all">All</button>
+                        <button class="filter-tag" data-filter="numeric">Numeric</button>
+                        <button class="filter-tag" data-filter="bases">Bases</button>
+                        <button class="filter-tag" data-filter="web">Web</button>
+                        <button class="filter-tag" data-filter="ciphers">Ciphers</button>
+                        <button class="filter-tag" data-filter="hashing">Hashing</button>
+                    </div>
+                </div>
+            </div>
+            <div class="detail-grid" id="detail-grid">
+                <div class="detail-card" data-category="numeric" data-tool="binary">
+                    <div class="card-header">
+                        <h3>Binary</h3>
+                        <span class="category-badge">Numeric</span>
+                    </div>
+                    <p>Encodes text into 8-bit binary values, one byte per character for clear digital representation.</p>
+                </div>
+                <div class="detail-card" data-category="numeric" data-tool="octal">
+                    <div class="card-header">
+                        <h3>Octal</h3>
+                        <span class="category-badge">Numeric</span>
+                    </div>
+                    <p>Converts text bytes into base-8 values, useful for legacy systems and low-level data inspection.</p>
+                </div>
+                <div class="detail-card" data-category="numeric" data-tool="decimal">
+                    <div class="card-header">
+                        <h3>Decimal</h3>
+                        <span class="category-badge">Numeric</span>
+                    </div>
+                    <p>Represents each text byte as a decimal number, making raw data easier to read and debug.</p>
+                </div>
+                <div class="detail-card" data-category="numeric" data-tool="hex">
+                    <div class="card-header">
+                        <h3>Hexadecimal</h3>
+                        <span class="category-badge">Numeric</span>
+                    </div>
+                    <p>Displays text bytes as two-digit hexadecimal values, a standard format for bytes and hashes.</p>
+                </div>
+                <div class="detail-card" data-category="bases" data-tool="base32">
+                    <div class="card-header">
+                        <h3>Base32</h3>
+                        <span class="category-badge">Bases</span>
+                    </div>
+                    <p>Encodes binary data into a case-insensitive base32 string, often used for compact text-safe formats.</p>
+                </div>
+                <div class="detail-card" data-category="bases" data-tool="base58">
+                    <div class="card-header">
+                        <h3>Base58</h3>
+                        <span class="category-badge">Bases</span>
+                    </div>
+                    <p>Creates a human-friendly base58 string without ambiguous characters, commonly used in crypto addresses.</p>
+                </div>
+                <div class="detail-card" data-category="bases" data-tool="base64">
+                    <div class="card-header">
+                        <h3>Base64</h3>
+                        <span class="category-badge">Bases</span>
+                    </div>
+                    <p>Encodes binary data into a compact text string that is safe for most text-based transport protocols.</p>
+                </div>
+                <div class="detail-card" data-category="bases" data-tool="base64url">
+                    <div class="card-header">
+                        <h3>Base64URL</h3>
+                        <span class="category-badge">Bases</span>
+                    </div>
+                    <p>Produces a URL-safe variant of base64 by replacing reserved characters and trimming padding.</p>
+                </div>
+                <div class="detail-card" data-category="bases" data-tool="base85">
+                    <div class="card-header">
+                        <h3>Base85</h3>
+                        <span class="category-badge">Bases</span>
+                    </div>
+                    <p>Offers a dense text encoding for binary data, useful when shorter strings are preferred.</p>
+                </div>
+                <div class="detail-card" data-category="web" data-tool="url">
+                    <div class="card-header">
+                        <h3>URL Encoding</h3>
+                        <span class="category-badge">Web</span>
+                    </div>
+                    <p>Escapes reserved URL characters so text can be safely sent in query strings or form data.</p>
+                </div>
+                <div class="detail-card" data-category="web" data-tool="html">
+                    <div class="card-header">
+                        <h3>HTML Encoding</h3>
+                        <span class="category-badge">Web</span>
+                    </div>
+                    <p>Converts special characters to HTML entities to prevent rendering issues and injection risks.</p>
+                </div>
+                <div class="detail-card" data-category="ciphers" data-tool="rot13">
+                    <div class="card-header">
+                        <h3>ROT13</h3>
+                        <span class="category-badge">Ciphers</span>
+                    </div>
+                    <p>Applies a simple letter rotation cipher, often used for lightweight text obfuscation.</p>
+                </div>
+                <div class="detail-card" data-category="ciphers" data-tool="xor">
+                    <div class="card-header">
+                        <h3>XOR</h3>
+                        <span class="category-badge">Ciphers</span>
+                    </div>
+                    <p>Performs a byte-wise XOR operation for reversible obfuscation using a fixed key.</p>
+                </div>
+                <div class="detail-card" data-category="hashing" data-tool="sha256">
+                    <div class="card-header">
+                        <h3>SHA-256</h3>
+                        <span class="category-badge">Hashing</span>
+                    </div>
+                    <p>Generates a secure 256-bit cryptographic hash for verifying data integrity.</p>
+                </div>
+                <div class="detail-card" data-category="hashing" data-tool="md5">
+                    <div class="card-header">
+                        <h3>MD5</h3>
+                        <span class="category-badge">Hashing</span>
+                    </div>
+                    <p>Calculates a classic 128-bit hash value for compatibility with existing MD5 workflows.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js" defer></script>
+</body>
+</html>

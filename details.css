@@ -1,0 +1,175 @@
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: 'Inter', 'Outfit', sans-serif;
+  margin: 0;
+  padding: 3rem 1.5rem;
+  line-height: 1.7;
+}
+
+.details-header {
+  max-width: 800px;
+  margin: 0 auto 2.5rem auto;
+}
+
+.back-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: opacity 0.2s ease;
+}
+
+.back-link:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+.details-main {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.meta-section {
+  margin-bottom: 0.5rem;
+}
+
+.category-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid #ffffff;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.main-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-top: 0.5rem;
+  margin-bottom: 2.5rem;
+  letter-spacing: -0.02em;
+}
+
+.detail-section {
+  margin-bottom: 2.5rem;
+}
+
+.detail-section h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #ffffff;
+  padding-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.detail-section p, .uses-list li, .explanation-box p {
+  color: #ffffff;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.uses-list {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.uses-list li {
+  margin-bottom: 0.75rem;
+}
+
+.manual-box {
+  background: #000000;
+  border: 1px solid #ffffff;
+  padding: 1.5rem;
+  border-radius: 6px;
+  font-family: 'Fira Code', 'Courier New', Courier, monospace;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  color: #ffffff;
+}
+
+.code-block-wrapper {
+  border: 1px solid #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.code-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111111;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid #ffffff;
+}
+
+.lang-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.copy-btn {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.copy-btn:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+.copy-btn:active {
+  transform: translateY(1px);
+}
+
+.code-pre {
+  margin: 0;
+  padding: 1.25rem;
+  background: #000000;
+  overflow-x: auto;
+}
+
+.code-content {
+  font-family: 'Fira Code', 'Courier New', Courier, monospace;
+  font-size: 0.9rem;
+  color: #ffffff;
+  white-space: pre;
+}
+
+.explanation-box {
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.explanation-box p {
+  margin-bottom: 0.75rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  body {
+    padding: 2rem 1rem;
+  }
+  
+  .main-title {
+    font-size: 2rem;
+  }
+  
+  .detail-section h2 {
+    font-size: 1.15rem;
+  }
+}
